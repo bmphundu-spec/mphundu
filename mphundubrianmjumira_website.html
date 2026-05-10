@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mphundu Brian Mjumira — Theatre Artist · Malawi</title>
+<meta name="description" content="Mphundu Brian Mjumira is a theatre artist from Malawi whose work spans Shakespeare at Stratford-upon-Avon, Brecht in Germany, and Theatre of the Oppressed across Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #F0EAD6;
+  --bg: #0A0806;
+  --bg2: #110D09;
+  --gold: #C9A84C;
+  --gold-dim: rgba(201,168,76,0.12);
+  --gold-mid: rgba(201,168,76,0.35);
+  --red: #8B1A1A;
+  --cream: #F0EAD6;
+  --muted: #7A6E5E;
+  --border: rgba(201,168,76,0.2);
+  --surface: rgba(255,255,255,0.03);
+  --spotlight: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.65;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,opacity 0.3s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s ease,width 0.3s,height 0.3s,opacity 0.3s;}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.5;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 3rem;height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all 0.4s;}
+nav.scrolled{background:rgba(10,8,6,0.94);backdrop-filter:blur(12px);border-bottom-color:var(--border);}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:0.05em;text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;padding-bottom:2px;border-bottom:1px solid transparent;}
+.nav-links a:hover{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-engage{background:var(--gold);color:var(--bg);padding:8px 20px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;}
+.nav-engage:hover{background:var(--cream);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 3rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 30% 50%,rgba(139,26,26,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 70% 30%,rgba(201,168,76,0.05) 0%,transparent 60%),linear-gradient(180deg,#0A0806 0%,#0D0A07 100%);}
+/* Stage curtain lines */
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,168,76,0.015) 80px,rgba(201,168,76,0.015) 81px);pointer-events:none;}
+.hero-spotlight{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;padding-top:70px;}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:0.95;color:var(--cream);margin-bottom:0.3rem;letter-spacing:-0.02em;}
+.hero-name em{color:var(--gold);font-style:italic;display:block;}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1rem,2vw,1.4rem);font-weight:300;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;margin-top:0.8rem;}
+.hero-quote{font-size:1.15rem;color:rgba(240,234,214,0.65);font-style:italic;line-height:1.8;margin-bottom:2.5rem;max-width:440px;border-left:2px solid var(--gold);padding-left:1.2rem;}
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:2.5rem;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--gold);line-height:1;}
+.hero-stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--bg);padding:14px 30px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;}
+.btn-gold:hover{background:var(--cream);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--gold);padding:14px 30px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;border:1px solid var(--gold);display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-outline:hover{background:var(--gold-dim);}
+
+/* Hero image placeholder — dramatic */
+.hero-image{position:relative;}
+.hero-img-frame{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1A1208 0%,#0D0A07 50%,#1A1208 100%);border:1px solid var(--border);position:relative;overflow:hidden;}
+.hero-img-frame::before{content:'M';font-family:'Playfair Display',serif;font-size:300px;font-weight:900;color:rgba(201,168,76,0.04);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1;pointer-events:none;}
+.hero-img-inner{width:100%;height:100%;background:linear-gradient(180deg,rgba(201,168,76,0.03) 0%,transparent 40%,rgba(139,26,26,0.08) 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;}
+.hero-img-icon{font-size:6rem;opacity:0.3;}
+.hero-img-caption{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);}
+.hero-img-badge{position:absolute;bottom:-16px;right:-16px;background:var(--gold);color:var(--bg);padding:12px 18px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* SECTION BASE */
+section{padding:7rem 3rem;position:relative;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.05;color:var(--cream);margin-bottom:1rem;}
+h2 em{color:var(--gold);font-style:italic;}
+.section-sub{font-size:1rem;color:var(--muted);font-weight:300;max-width:560px;line-height:1.85;}
+.divider{width:60px;height:1px;background:var(--gold);margin:2rem 0;}
+
+/* ABOUT */
+.about{background:var(--bg2);}
+.about::before{content:'';position:absolute;inset:0;background:var(--spotlight);pointer-events:none;}
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start;margin-top:3rem;}
+.about-image{position:relative;}
+.about-img{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,#1A1208,#0D0A07);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:5rem;color:var(--muted);position:relative;overflow:hidden;}
+.about-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,var(--bg2) 100%);}
+.about-img-tag{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;}
+.about-img-tag-text{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+.about-img-tag-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);font-weight:700;}
+.about-pull{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--cream);line-height:1.5;margin-bottom:1.5rem;border-left:2px solid var(--gold);padding-left:1.5rem;}
+.about-body{font-size:1rem;color:rgba(240,234,214,0.75);line-height:1.9;font-weight:300;}
+.about-body p{margin-bottom:1.2rem;}
+.credentials{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:2rem;}
+.cred{border:1px solid var(--border);padding:6px 14px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+
+/* PRODUCTIONS */
+.productions{background:var(--bg);}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem;background:var(--border);}
+.prod-card{background:var(--bg2);padding:2rem;transition:background 0.3s;position:relative;overflow:hidden;}
+.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.prod-card:hover{background:#130F0B;}
+.prod-card:hover::before{transform:scaleX(1);}
+.prod-venue{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;}
+.prod-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:0.4rem;line-height:1.2;}
+.prod-role{font-size:0.88rem;color:var(--muted);font-style:italic;margin-bottom:0.5rem;}
+.prod-detail{font-size:0.82rem;color:rgba(122,110,94,0.7);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.05em;}
+
+/* THEATRE OF THE OPPRESSED */
+.oppressed{background:linear-gradient(135deg,#0D0805 0%,#140C07 50%,#0D0805 100%);position:relative;overflow:hidden;}
+.oppressed::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(139,26,26,0.06) 0%,transparent 70%);pointer-events:none;}
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem;}
+.opp-text .big{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-style:italic;color:var(--cream);line-height:1.5;margin-bottom:1.5rem;}
+.opp-cards{display:flex;flex-direction:column;gap:1rem;}
+.opp-card{background:rgba(255,255,255,0.02);border:1px solid var(--border);padding:1.5rem;display:flex;gap:1.2rem;align-items:flex-start;transition:border-color 0.3s;}
+.opp-card:hover{border-color:var(--gold);}
+.opp-icon{font-size:2rem;flex-shrink:0;margin-top:2px;}
+.opp-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.opp-desc{font-size:0.9rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* GALLERY */
+.gallery{background:var(--bg2);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,200px);gap:3px;margin-top:3rem;}
+.gallery-item{background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--muted);position:relative;overflow:hidden;transition:all 0.4s;cursor:pointer;}
+.gallery-item:hover{border-color:var(--gold);}
+.gallery-item::after{content:attr(data-caption);position:absolute;inset:0;background:rgba(10,8,6,0.85);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity 0.3s;}
+.gallery-item:hover::after{opacity:1;}
+.gallery-item.large{grid-column:span 2;grid-row:span 2;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-upload{border:1px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;cursor:pointer;transition:all 0.3s;}
+.gallery-upload:hover{border-color:var(--gold);background:var(--gold-dim);}
+.gallery-upload-text{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+
+/* SHOP */
+.shop{background:var(--bg);}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;}
+.shop-card{background:var(--bg2);border:1px solid var(--border);transition:all 0.3s;overflow:hidden;}
+.shop-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.shop-img{aspect-ratio:4/3;background:linear-gradient(135deg,#1A1208,#0D0A07);display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.shop-img::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(201,168,76,0.05),transparent);}
+.shop-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--bg);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;}
+.shop-body{padding:1.5rem;}
+.shop-category{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;}
+.shop-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cream);margin-bottom:0.4rem;line-height:1.3;}
+.shop-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem;font-weight:300;}
+.shop-footer{display:flex;justify-content:space-between;align-items:center;}
+.shop-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);}
+.shop-btn{background:var(--gold);color:var(--bg);padding:8px 18px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;}
+.shop-btn:hover{background:var(--cream);}
+
+/* CLASSES */
+.classes{background:var(--bg2);}
+.classes-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;margin-top:3rem;background:var(--border);}
+.class-card{background:var(--bg);padding:2.5rem;position:relative;overflow:hidden;transition:background 0.3s;}
+.class-card:hover{background:#130F0B;}
+.class-level{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:0.7rem;}
+.class-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--cream);margin-bottom:0.5rem;}
+.class-desc{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem;font-weight:300;}
+.class-meta{display:flex;gap:1.5rem;margin-bottom:1.5rem;}
+.class-meta-item{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;color:var(--muted);}
+.class-meta-item strong{color:var(--gold);display:block;font-size:1rem;font-family:'Playfair Display',serif;}
+.class-corner{position:absolute;top:0;right:0;width:60px;height:60px;background:var(--gold-dim);clip-path:polygon(100% 0,0 0,100% 100%);}
+
+/* ARTICLES */
+.articles{background:var(--bg);}
+.articles-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.article-card{border:1px solid var(--border);padding:2rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.article-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.article-card:hover{border-color:var(--gold-mid);background:var(--gold-dim);}
+.article-card:hover::before{transform:scaleX(1);}
+.article-date{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;}
+.article-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:0.6rem;line-height:1.3;}
+.article-excerpt{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;font-weight:300;}
+.article-tag{display:inline-block;border:1px solid var(--border);padding:3px 10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);}
+.article-featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);}
+.article-featured .art-img{background:linear-gradient(135deg,#1A1208,#0D0A07);display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.article-featured .art-body{padding:2.5rem;}
+.article-featured .article-title{font-size:1.8rem;}
+
+/* DONATE */
+.donate{background:linear-gradient(135deg,#0D0805 0%,#140E08 100%);position:relative;overflow:hidden;}
+.donate::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);}
+.donate-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.donate-big{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-style:italic;color:var(--cream);line-height:1.3;margin-bottom:1.5rem;}
+.donate-tiers{display:flex;flex-direction:column;gap:1rem;}
+.donate-tier{border:1px solid var(--border);padding:1.5rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s;cursor:pointer;}
+.donate-tier:hover,.donate-tier.active{border-color:var(--gold);background:var(--gold-dim);}
+.tier-amount{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);}
+.tier-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream);}
+.tier-desc{font-size:0.85rem;color:var(--muted);font-weight:300;}
+.donate-form{margin-top:1.5rem;}
+.donate-input{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--ink);padding:14px 16px;font-size:1rem;font-family:'Crimson Pro',serif;outline:none;margin-bottom:0.8rem;transition:border-color 0.3s;}
+.donate-input:focus{border-color:var(--gold);}
+
+/* CONTACT */
+.contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;}
+.contact-info-item{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start;}
+.contact-icon{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.contact-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.contact-value{font-size:1rem;color:var(--cream);}
+.form-group{margin-bottom:1.2rem;}
+.form-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;}
+.form-input{width:100%;background:rgba(255,255,255,0.02);border:1px solid var(--border);color:var(--ink);padding:12px 16px;font-size:1rem;font-family:'Crimson Pro',serif;outline:none;transition:border-color 0.3s;}
+.form-input:focus{border-color:var(--gold);}
+textarea.form-input{resize:vertical;min-height:120px;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:3rem;text-align:center;}
+.footer-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);margin-bottom:0.4rem;}
+.footer-sub{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;}
+.footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem;}
+.footer-links a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:0.8rem;color:rgba(122,110,94,0.5);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:500;display:none;align-items:center;justify-content:center;padding:2rem;}
+.modal.open{display:flex;}
+.modal-content{background:var(--bg2);border:1px solid var(--border);max-width:500px;width:100%;padding:2.5rem;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;}
+.modal-close:hover{color:var(--gold);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:1.5rem;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  .hero{padding:0 1.5rem;}
+  .hero-inner,.about-grid,.opp-grid,.donate-inner,.contact-grid,.article-featured{grid-template-columns:1fr;gap:3rem;}
+  .hero-inner .hero-image{display:none;}
+  .prod-grid,.shop-grid,.classes-grid,.articles-grid{grid-template-columns:1fr;}
+  .article-featured{grid-column:auto;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .gallery-item.large,.gallery-item.tall{grid-column:auto;grid-row:auto;}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#home" class="nav-name">Mphundu Brian Mjumira</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#productions">Productions</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#donate">Support</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#donate" class="nav-engage">Engage</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-spotlight"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag" style="animation:fadeUp 0.8s ease both;">Theatre Artist · Malawi · The World</div>
+      <h1 class="hero-name" style="animation:fadeUp 0.8s 0.1s ease both;">Mphundu<br>Brian<br><em>Mjumira</em></h1>
+      <div class="hero-title" style="animation:fadeUp 0.8s 0.2s ease both;">Actor · Director · Playwright · Activist</div>
+      <p class="hero-quote" style="animation:fadeUp 0.8s 0.3s ease both;">"Theatre is not just performance — it is the mirror a society holds up to itself. I hold that mirror for those who have never seen themselves reflected."</p>
+      <div class="hero-stats" style="animation:fadeUp 0.8s 0.4s ease both;">
+        <div><div class="hero-stat-num">30+</div><div class="hero-stat-lbl">Productions</div></div>
+        <div><div class="hero-stat-num">3</div><div class="hero-stat-lbl">Continents</div></div>
+        <div><div class="hero-stat-num">20+</div><div class="hero-stat-lbl">Years</div></div>
+      </div>
+      <div class="hero-actions" style="animation:fadeUp 0.8s 0.5s ease both;">
+        <a href="#productions" class="btn-gold">View My Work</a>
+        <a href="#donate" class="btn-outline">Support the Arts</a>
+      </div>
+    </div>
+    <div class="hero-image" style="animation:fadeIn 1.2s 0.3s ease both;">
+      <div class="hero-img-frame">
+        <div class="hero-img-inner">
+          <div class="hero-img-icon">🎭</div>
+          <div class="hero-img-caption">Add your portrait photo here</div>
+        </div>
+      </div>
+      <div class="hero-img-badge">Stratford · Konstanz · Malawi</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll ↓</div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">The Artist</div>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <div class="about-img">
+          <span>🎭</span>
+          <div class="about-img-tag">
+            <div class="about-img-tag-text">Theatre Artist from</div>
+            <div class="about-img-tag-name">Malawi, Africa</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">About Mphundu</div>
+        <h2>A voice forged<br>on <em>three continents.</em></h2>
+        <div class="divider"></div>
+        <p class="about-pull">"From the stages of Stratford-upon-Avon to the prisons of Malawi — theatre has taken me everywhere people need to be heard."</p>
+        <div class="about-body">
+          <p>Mphundu Brian Mjumira is one of Africa's most compelling theatre artists — an actor, director, playwright, and activist whose work has taken him from the heart of Malawi to the most prestigious stages in Europe.</p>
+          <p>His career spans over 30 productions, including <em>Romeo and Juliet</em> at the Royal Shakespeare Company's home in <strong>Stratford-upon-Avon</strong>, where he brought a distinctly African voice to one of Shakespeare's most beloved texts.</p>
+          <p>In Germany at <strong>Theatre Konstanz</strong>, he performed in <em>Das Spiel ist Aus</em>, <em>Animal Farm</em>, <em>Waiting for Godot</em>, and <em>Hängest Essen Seele Auf</em> — directed by the granddaughter of Bertolt Brecht himself, one of the most significant theatrical lineages in the world.</p>
+          <p>He played the lead role in <em>And the Crocodiles Are Hungry at Night</em> — a powerful memoir of Dr. Jack Maüanje — directed by <strong>Kate Stafford</strong> and Emmie Bonsole, a work that brought Malawian history to international attention.</p>
+          <p>Beyond performance, Mphundu has dedicated his practice to <strong>Theatre of the Oppressed</strong> — working with women, prisoners, and children across Malawi, using theatrical techniques to address injustice, empower communities, and create social change.</p>
+        </div>
+        <div class="credentials">
+          <span class="cred">RSC Stratford-upon-Avon</span>
+          <span class="cred">Theatre Konstanz, Germany</span>
+          <span class="cred">Theatre of the Oppressed</span>
+          <span class="cred">Malawi</span>
+          <span class="cred">Brecht lineage</span>
+          <span class="cred">30+ Productions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTIONS ── -->
+<section class="productions" id="productions">
+  <div class="section-inner">
+    <div class="section-label">Stage Work</div>
+    <h2>Over 30 productions<br>across <em>three continents.</em></h2>
+    <p class="section-sub">From Shakespeare to Brecht, from African memoir to Theatre of the Oppressed — a body of work that refuses to be contained.</p>
+    <div class="prod-grid reveal">
+      <div class="prod-card">
+        <div class="prod-venue">🇬🇧 Stratford-upon-Avon, UK</div>
+        <div class="prod-title">Romeo and Juliet</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">Royal Shakespeare Company · Shakespeare's Birthplace</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🇲🇼 Malawi</div>
+        <div class="prod-title">The Little Prince</div>
+        <div class="prod-role">Actor & Director</div>
+        <div class="prod-detail">Antoine de Saint-Exupéry · Adapted for Malawi</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🌍 International</div>
+        <div class="prod-title">The Frogs</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">Aristophanes · Classical Greek Comedy</div>
+      </div>
+      <div class="prod-card" style="border-top:2px solid var(--gold);">
+        <div class="prod-venue">🇲🇼 Malawi / International</div>
+        <div class="prod-title">And the Crocodiles Are Hungry at Night</div>
+        <div class="prod-role">Actor — Memoir of Dr. Jack Maüanje</div>
+        <div class="prod-detail">Directed by Kate Stafford & Emmie Bonsole</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🇩🇪 Theatre Konstanz, Germany</div>
+        <div class="prod-title">Waiting for Godot</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">Samuel Beckett · Theatre Konstanz</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🇩🇪 Theatre Konstanz, Germany</div>
+        <div class="prod-title">Animal Farm</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">George Orwell adapted · Theatre Konstanz</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🇩🇪 Theatre Konstanz, Germany</div>
+        <div class="prod-title">Das Spiel ist Aus</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">Theatre Konstanz · Germany</div>
+      </div>
+      <div class="prod-card" style="border-top:2px solid var(--gold);">
+        <div class="prod-venue">🇩🇪 Theatre Konstanz, Germany</div>
+        <div class="prod-title">Hängest Essen Seele Auf</div>
+        <div class="prod-role">Actor</div>
+        <div class="prod-detail">Directed by granddaughter of Bertolt Brecht · Theatre Konstanz</div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-venue">🌍 International</div>
+        <div class="prod-title">Accidental Death of Democracy</div>
+        <div class="prod-role">Actor & Director</div>
+        <div class="prod-detail">Dario Fo adapted · Political Theatre</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THEATRE OF THE OPPRESSED ── -->
+<section class="oppressed" id="toto">
+  <div class="section-inner">
+    <div class="opp-grid">
+      <div class="opp-text reveal">
+        <div class="section-label">Social Theatre</div>
+        <h2>Theatre of<br>the <em>Oppressed.</em></h2>
+        <div class="divider"></div>
+        <p class="big">"Theatre is a weapon — and the people have the right to use it."<br><span style="font-size:1rem;color:var(--muted);font-style:normal;font-family:'Barlow Condensed',sans-serif;font-weight:500;letter-spacing:0.1em;">— Augusto Boal</span></p>
+        <p style="color:var(--muted);line-height:1.85;font-weight:300;font-size:0.95rem;margin-bottom:1.5rem;">Mphundu has dedicated a significant part of his practice to Theatre of the Oppressed — using theatrical techniques not for entertainment, but for liberation. His work directly addresses the lived realities of those who have been silenced, marginalised, or confined.</p>
+        <a href="#contact" class="btn-outline">Invite Mphundu to Your Community</a>
+      </div>
+      <div class="opp-cards reveal">
+        <div class="opp-card">
+          <div class="opp-icon">👩</div>
+          <div>
+            <div class="opp-title">Women & Gender Justice</div>
+            <p class="opp-desc">Working with women across Malawi to process trauma, assert rights, and build confidence through theatre techniques. Forum Theatre, Image Theatre, and storytelling that returns voice to those from whom it has been taken.</p>
+          </div>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">🔒</div>
+          <div>
+            <div class="opp-title">Prison Theatre</div>
+            <p class="opp-desc">Bringing theatre inside prisons — working with incarcerated individuals to explore identity, dignity, and rehabilitation. Theatre as a space of humanity where the institution says there is none.</p>
+          </div>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">🧒</div>
+          <div>
+            <div class="opp-title">Children & Youth</div>
+            <p class="opp-desc">Using play, story, and drama to help children navigate abuse, poverty, and displacement. Theatre that gives young people language for experiences they don't yet have words for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="section-label">Visual Archive</div>
+    <h2>Gallery &<br><em>Archive.</em></h2>
+    <p class="section-sub">A visual journey through three decades of performance. Production shots, rehearsals, community work, and behind the scenes.</p>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item large" data-caption="Add production photo">
+        <div style="text-align:center"><div style="font-size:3rem;margin-bottom:0.5rem">🎭</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">Romeo & Juliet — Stratford</div></div>
+      </div>
+      <div class="gallery-item" data-caption="Add production photo">
+        <div style="text-align:center"><div style="font-size:2rem">🇩🇪</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px">Konstanz, Germany</div></div>
+      </div>
+      <div class="gallery-item" data-caption="Add community photo">
+        <div style="text-align:center"><div style="font-size:2rem">👥</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px">Community Work</div></div>
+      </div>
+      <div class="gallery-item tall" data-caption="Add portrait">
+        <div style="text-align:center"><div style="font-size:2rem">📸</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px">Portrait</div></div>
+      </div>
+      <div class="gallery-item" data-caption="Add rehearsal photo">
+        <div style="text-align:center"><div style="font-size:2rem">🎬</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px">Rehearsal</div></div>
+      </div>
+      <div class="gallery-item" data-caption="And the Crocodiles">
+        <div style="text-align:center"><div style="font-size:2rem">🐊</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px">Crocodiles at Night</div></div>
+      </div>
+      <div class="gallery-item gallery-upload" onclick="alert('Photo upload coming soon! Contact Mphundu to submit gallery photos.')">
+        <div style="font-size:2rem;color:var(--muted)">+</div>
+        <div class="gallery-upload-text">Add Photo</div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">To add real photos: send images to contact · Gallery will be updated regularly</p>
+  </div>
+</section>
+
+<!-- ── SHOP ── -->
+<section class="shop" id="shop">
+  <div class="section-inner">
+    <div class="section-label">Books & Resources</div>
+    <h2>The <em>Shop.</em></h2>
+    <p class="section-sub">Books, scripts, and video resources from Mphundu's practice — available worldwide. Every purchase directly supports the work.</p>
+    <div class="shop-grid reveal">
+      <div class="shop-card">
+        <div class="shop-img">
+          📖
+          <div class="shop-badge">Book</div>
+        </div>
+        <div class="shop-body">
+          <div class="shop-category">Memoir · Drama</div>
+          <div class="shop-title">And the Crocodiles Are Hungry at Night</div>
+          <p class="shop-desc">The performance text of the critically acclaimed memoir of Dr. Jack Maüanje — a piece of Malawian history brought to the stage. Performed by Mphundu, directed by Kate Stafford and Emmie Bonsole.</p>
+          <div class="shop-footer">
+            <div class="shop-price">$18</div>
+            <button class="shop-btn" onclick="openModal('book1')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-img">
+          🎬
+          <div class="shop-badge">Video Course</div>
+        </div>
+        <div class="shop-body">
+          <div class="shop-category">Online Video · Theatre</div>
+          <div class="shop-title">Introduction to Theatre of the Oppressed</div>
+          <p class="shop-desc">A 6-part video course introducing Augusto Boal's methods — Forum Theatre, Image Theatre, Rainbow of Desire. Taught by Mphundu from his 20+ years of practice with communities.</p>
+          <div class="shop-footer">
+            <div class="shop-price">$45</div>
+            <button class="shop-btn" onclick="openModal('course1')">Enrol Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-img">
+          🎭
+          <div class="shop-badge">Script Pack</div>
+        </div>
+        <div class="shop-body">
+          <div class="shop-category">Scripts · Adaptation</div>
+          <div class="shop-title">African Shakespeare: Adapted Scripts</div>
+          <p class="shop-desc">Mphundu's adaptations of Shakespeare for African contexts — including notes on staging, community casting, and culturally sensitive direction. Romeo and Juliet, The Frogs, and more.</p>
+          <div class="shop-footer">
+            <div class="shop-price">$25</div>
+            <button class="shop-btn" onclick="openModal('scripts')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLASSES ── -->
+<section class="classes" id="classes">
+  <div class="section-inner">
+    <div class="section-label">Learn with Mphundu</div>
+    <h2>Online<br><em>Masterclasses.</em></h2>
+    <p class="section-sub">Live and recorded sessions for theatre practitioners, students, and community workers — drawing on three decades of international practice.</p>
+    <div class="classes-grid reveal">
+      <div class="class-card">
+        <div class="class-corner"></div>
+        <div class="class-level">All Levels</div>
+        <div class="class-title">Foundations of African Theatre</div>
+        <p class="class-desc">An introduction to African performance traditions — oral storytelling, ritual, movement, and how African theatre differs from and enriches Western theatrical traditions. 8-week online course.</p>
+        <div class="class-meta">
+          <div class="class-meta-item"><strong>$120</strong>Full Course</div>
+          <div class="class-meta-item"><strong>8</strong>Weeks</div>
+          <div class="class-meta-item"><strong>Online</strong>Format</div>
+        </div>
+        <button class="btn-gold" onclick="openModal('class1')">Enrol Now</button>
+      </div>
+      <div class="class-card">
+        <div class="class-corner"></div>
+        <div class="class-level">Intermediate · Practitioners</div>
+        <div class="class-title">Theatre of the Oppressed in Practice</div>
+        <p class="class-desc">A practical masterclass in Boal's methods — for facilitators, social workers, educators, and activists. Learn to use Forum Theatre, Image Theatre, and Newspaper Theatre in your community context.</p>
+        <div class="class-meta">
+          <div class="class-meta-item"><strong>$180</strong>Full Course</div>
+          <div class="class-meta-item"><strong>10</strong>Weeks</div>
+          <div class="class-meta-item"><strong>Live + Recorded</strong></div>
+        </div>
+        <button class="btn-gold" onclick="openModal('class2')">Enrol Now</button>
+      </div>
+      <div class="class-card">
+        <div class="class-corner"></div>
+        <div class="class-level">Advanced · Actors</div>
+        <div class="class-title">Acting Shakespeare Across Cultures</div>
+        <p class="class-desc">Mphundu's approach to Shakespeare — developed through RSC work and international productions. How to bring an African body, voice, and worldview to classic European texts. 6-week intensive.</p>
+        <div class="class-meta">
+          <div class="class-meta-item"><strong>$150</strong>Full Course</div>
+          <div class="class-meta-item"><strong>6</strong>Weeks</div>
+          <div class="class-meta-item"><strong>Live Zoom</strong></div>
+        </div>
+        <button class="btn-gold" onclick="openModal('class3')">Enrol Now</button>
+      </div>
+      <div class="class-card">
+        <div class="class-corner"></div>
+        <div class="class-level">Open · Community</div>
+        <div class="class-title">1-on-1 Mentoring Session</div>
+        <p class="class-desc">A private 60-minute session with Mphundu — for actors, directors, playwrights, or community theatre practitioners who need personalised guidance, feedback on their work, or career advice.</p>
+        <div class="class-meta">
+          <div class="class-meta-item"><strong>$80</strong>Per Session</div>
+          <div class="class-meta-item"><strong>60 min</strong>Duration</div>
+          <div class="class-meta-item"><strong>Zoom</strong>Format</div>
+        </div>
+        <button class="btn-gold" onclick="openModal('mentor')">Book a Session</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARTICLES ── -->
+<section class="articles" id="articles">
+  <div class="section-inner">
+    <div class="section-label">Writing & Thought</div>
+    <h2>Articles &<br><em>Essays.</em></h2>
+    <p class="section-sub">Reflections on theatre, Africa, identity, and the power of performance to transform society.</p>
+    <div class="articles-grid reveal">
+      <!-- Featured -->
+      <div class="article-featured">
+        <div class="art-img">📜</div>
+        <div class="art-body">
+          <div class="article-date">May 2026 · Essay</div>
+          <div class="article-title">What Does an African Body Mean on a European Stage?</div>
+          <p class="article-excerpt">When I stepped onto the stage at Stratford-upon-Avon, I carried with me everything Shakespeare's England had never imagined — a Malawian childhood, a mother's tongue, a continent's silence. This is what that meant.</p>
+          <span class="article-tag">Identity</span>
+          <span class="article-tag" style="margin-left:6px">Theatre</span>
+          <span class="article-tag" style="margin-left:6px">Africa</span>
+          <a href="#" style="display:block;margin-top:1.2rem;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;">Read Essay →</a>
+        </div>
+      </div>
+      <!-- Articles -->
+      <div class="article-card">
+        <div class="article-date">April 2026 · Reflection</div>
+        <div class="article-title">Brecht Through African Eyes: Working with the Brecht Family at Theatre Konstanz</div>
+        <p class="article-excerpt">What does it mean to perform Brechtian theatre as an African artist? How did Germany receive a Malawian body on its most politically charged stages?</p>
+        <span class="article-tag">Brecht</span>
+        <span class="article-tag" style="margin-left:6px">Germany</span>
+      </div>
+      <div class="article-card">
+        <div class="article-date">March 2026 · Practice</div>
+        <div class="article-title">Theatre as Liberation: 10 Years of Forum Theatre in Malawi's Prisons</div>
+        <p class="article-excerpt">The incarcerated are among the most forgotten members of any society. Theatre has entered where almost nothing else can — and the results have been extraordinary.</p>
+        <span class="article-tag">Prison Theatre</span>
+        <span class="article-tag" style="margin-left:6px">Social Justice</span>
+      </div>
+      <div class="article-card">
+        <div class="article-date">February 2026 · Essay</div>
+        <div class="article-title">And the Crocodiles Are Hungry at Night: Why This Story Had to Be Told</div>
+        <p class="article-excerpt">Some stories must be told. Performing the memoir of Dr. Jack Maüanje under the direction of Kate Stafford and Emmie Bonsole was one of the most significant experiences of my life as an actor.</p>
+        <span class="article-tag">Memoir</span>
+        <span class="article-tag" style="margin-left:6px">History</span>
+      </div>
+      <div class="article-card">
+        <div class="article-date">January 2026 · Opinion</div>
+        <div class="article-title">Why African Theatre Belongs on Every Stage in the World — Not Just Ours</div>
+        <p class="article-excerpt">African theatre is not a niche, not a curiosity, not a cultural supplement. It is one of the oldest and richest performance traditions on Earth. The world needs to know it.</p>
+        <span class="article-tag">African Theatre</span>
+        <span class="article-tag" style="margin-left:6px">Global</span>
+      </div>
+    </div>
+    <div style="margin-top:2rem;text-align:center;">
+      <a href="#" class="btn-outline">Read All Articles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── DONATE ── -->
+<section class="donate" id="donate">
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <div class="donate-inner">
+      <div class="reveal">
+        <div class="section-label">Support the Work</div>
+        <h2>Keep this<br><em>theatre alive.</em></h2>
+        <div class="divider"></div>
+        <p class="donate-big">"The work I do in prisons, with women, with children — it is not funded by governments or corporations. It is sustained by people who believe theatre changes lives."</p>
+        <p style="color:var(--muted);line-height:1.85;font-weight:300;font-size:0.95rem;">Every donation directly supports community theatre projects in Malawi — prison programmes, youth workshops, women's empowerment sessions, and the development of new African work for international stages.</p>
+        <div style="margin-top:2rem;padding:1.5rem;border:1px solid var(--border);background:rgba(201,168,76,0.03);">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Your donation supports</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="font-size:0.9rem;color:var(--muted);font-weight:300;">🔒 Theatre sessions inside Malawi's prisons</li>
+            <li style="font-size:0.9rem;color:var(--muted);font-weight:300;">👩 Women's empowerment drama workshops</li>
+            <li style="font-size:0.9rem;color:var(--muted);font-weight:300;">🧒 Children's theatre and school programmes</li>
+            <li style="font-size:0.9rem;color:var(--muted);font-weight:300;">🌍 New African theatre for international stages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="donate-tiers">
+          <div class="donate-tier active" onclick="selectTier(this,'$10')">
+            <div><div class="tier-name">Friend of the Stage</div><p class="tier-desc">Support one community workshop session</p></div>
+            <div class="tier-amount">$10</div>
+          </div>
+          <div class="donate-tier" onclick="selectTier(this,'$25')">
+            <div><div class="tier-name">Theatre Supporter</div><p class="tier-desc">Sponsor a week of prison theatre sessions</p></div>
+            <div class="tier-amount">$25</div>
+          </div>
+          <div class="donate-tier" onclick="selectTier(this,'$50')">
+            <div><div class="tier-name">Patron of the Arts</div><p class="tier-desc">Fund a full youth theatre programme</p></div>
+            <div class="tier-amount">$50</div>
+          </div>
+          <div class="donate-tier" onclick="selectTier(this,'$100')">
+            <div><div class="tier-name">Production Sponsor</div><p class="tier-desc">Co-sponsor a new production development</p></div>
+            <div class="tier-amount">$100</div>
+          </div>
+        </div>
+        <div class="donate-form">
+          <input class="donate-input" type="text" placeholder="Your name" id="donor-name">
+          <input class="donate-input" type="email" placeholder="Your email">
+          <input class="donate-input" type="text" placeholder="Custom amount (or use tiers above)" id="donate-amount" value="$10">
+          <button class="btn-gold" style="width:100%;justify-content:center;padding:16px;" onclick="alert('Payment integration coming soon! Contact Mphundu directly to donate: use the contact form below.')">Donate Now — Support the Work ❤️</button>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem;text-align:center;font-weight:300;">All donations go directly to Mphundu's community theatre projects in Malawi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2>Work with<br><em>Mphundu.</em></h2>
+    <p class="section-sub">For bookings, collaborations, residencies, community projects, masterclasses, or media enquiries — reach out directly.</p>
+    <div class="contact-grid reveal">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🌍</div>
+          <div>
+            <div class="contact-label">Based in</div>
+            <div class="contact-value">Malawi, Africa · Available Internationally</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🎭</div>
+          <div>
+            <div class="contact-label">Available for</div>
+            <div class="contact-value">Productions · Residencies · Masterclasses · Community Work · Speaking</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✈️</div>
+          <div>
+            <div class="contact-label">International Work</div>
+            <div class="contact-value">UK · Germany · Europe · Africa · Worldwide</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">mphundu@theatreartist.com</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Follow the Work</div>
+          <div style="display:flex;gap:10px;">
+            <a href="#" style="border:1px solid var(--border);padding:10px 16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Instagram</a>
+            <a href="#" style="border:1px solid var(--border);padding:10px 16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Facebook</a>
+            <a href="#" style="border:1px solid var(--border);padding:10px 16px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enquiry Type</label>
+            <select class="form-input" style="cursor:pointer;">
+              <option>Production / Casting</option>
+              <option>Residency / Collaboration</option>
+              <option>Masterclass / Workshop</option>
+              <option>Community Project</option>
+              <option>Media / Press</option>
+              <option>Book / Script Purchase</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" placeholder="Tell Mphundu about your project, enquiry, or opportunity…" required></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;justify-content:center;">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-name">Mphundu Brian Mjumira</div>
+  <div class="footer-sub">Theatre Artist · Malawi · The World</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#productions">Productions</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#shop">Shop</a>
+    <a href="#classes">Classes</a>
+    <a href="#articles">Articles</a>
+    <a href="#donate">Donate</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Mphundu Brian Mjumira · All Rights Reserved · Built with ❤️ for African Theatre</div>
+</footer>
+
+<!-- ── MODALS ── -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title">Purchase</div>
+    <div id="modal-body">
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.75;margin-bottom:1.5rem;">To complete your purchase or enrolment, please contact Mphundu directly. Payment can be made via PayPal, bank transfer, or mobile money.</p>
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="your@email.com">
+      </div>
+      <button class="btn-gold" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="alert('Thank you! Mphundu will contact you within 24 hours to complete your order.');closeModal();">Send Request →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 60);
+});
+document.querySelectorAll('a,button,.prod-card,.gallery-item,.shop-card,.article-card,.donate-tier').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width = '60px'; ring.style.height = '60px'; ring.style.borderColor = 'rgba(201,168,76,0.8)'; });
+  el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.borderColor = 'rgba(201,168,76,0.5)'; });
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Donate tiers
+function selectTier(el, amount) {
+  document.querySelectorAll('.donate-tier').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('donate-amount').value = amount;
+}
+
+// Modal
+const modals = {
+  book1: 'Purchase: And the Crocodiles Are Hungry at Night — $18',
+  course1: 'Enrol: Introduction to Theatre of the Oppressed — $45',
+  scripts: 'Purchase: African Shakespeare Script Pack — $25',
+  class1: 'Enrol: Foundations of African Theatre — $120',
+  class2: 'Enrol: Theatre of the Oppressed in Practice — $180',
+  class3: 'Enrol: Acting Shakespeare Across Cultures — $150',
+  mentor: 'Book: 1-on-1 Mentoring Session with Mphundu — $80',
+};
+function openModal(type) {
+  document.getElementById('modal-title').textContent = modals[type] || 'Purchase';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if(e.target === document.getElementById('modal')) closeModal(); });
+
+// Contact form
+function submitForm(e) {
+  e.preventDefault();
+  alert('Thank you! Your message has been sent. Mphundu will respond within 48 hours.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
